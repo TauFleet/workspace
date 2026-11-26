@@ -1,0 +1,9 @@
+[submodule "tau"]
+	path = tau
+	url = git@github.com:TauFleet/tau.git
+[submodule "fleet"]
+	path = fleet
+	url = git@github.com:TauFleet/fleet.git
+[submodule "dsh-tau"]
+	path = dsh-tau
+	url = git@github.com:TauFleet/dsh-tau.git
