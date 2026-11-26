@@ -6,7 +6,7 @@ packages:
   - tau
   - fleet
   - fleet/packages/*
-  - fleet/services/*
+  - notes
   - dsh-tau
   - dsh-tau/packages/*
 # A dependency on a member's version, such as dsh-tau's on tau 0.1.0,

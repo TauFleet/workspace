@@ -7,3 +7,6 @@
 [submodule "dsh-tau"]
 	path = dsh-tau
 	url = git@github.com:TauFleet/dsh-tau.git
+[submodule "notes"]
+	path = notes
+	url = git@github.com:TauFleet/notes.git

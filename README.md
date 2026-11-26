@@ -7,7 +7,8 @@ others as they are checked out, before any is published:
 | Submodule | Repository |
 |---|---|
 | `tau` | [TauFleet/tau](https://github.com/TauFleet/tau): the TAU format, its spec, the client and backend SDKs, and the `tau` command |
-| `fleet` | [TauFleet/fleet](https://github.com/TauFleet/fleet): the gateway, fleet-sdk, the box runtime, and the example service |
+| `fleet` | [TauFleet/fleet](https://github.com/TauFleet/fleet): the gateway, fleet-sdk, and the box runtime |
+| `notes` | [TauFleet/notes](https://github.com/TauFleet/notes): fleet-notes, the example service, in a repository of its own |
 | `dsh-tau` | [TauFleet/dsh-tau](https://github.com/TauFleet/dsh-tau): tau and fleet in dsh, and fleet-trace |
 
 Each repository builds, tests and installs on its own too; this workspace
@@ -49,7 +50,7 @@ dsh-tau's docs/install.md says, or the one dsh-tau pins, run as
    checkout's builds, and have `tau` run on dsh-tau's backend by default:
 
    ```
-   pnpm add --global "link:$PWD/tau" "link:$PWD/fleet/packages/fleet" "link:$PWD/fleet/services/notes"
+   pnpm add --global "link:$PWD/tau" "link:$PWD/fleet/packages/fleet" "link:$PWD/notes"
    mkdir -p ~/.config/tau && printf 'adaptor: fleet\n' > ~/.config/tau/config.yaml
    ```
 
@@ -65,9 +66,12 @@ dsh-tau's docs/install.md says, or the one dsh-tau pins, run as
 ## Working here
 
 - `pnpm build`, `pnpm test` and `pnpm lint` here run every repository's;
-  a repository's own scripts, such as fleet's `try:service` and
+  a repository's own scripts, such as fleet's and tau's
   `test:node-floor`, or dsh-tau's fleet-trace, run inside it, on what is
   installed here.
+- `pnpm try:service` builds and tests a copy of the notes repository on
+  its own, from fleet's packages as packed, as a service's author would
+  install them once published (scripts/try-service-out-of-tree.mjs).
 - An install inside a repository installs it on its own, from its own
   lockfile, until the next install here.
 - A change is a commit in a submodule, pushed to its repository, then a

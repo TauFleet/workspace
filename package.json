@@ -5,10 +5,11 @@
   "license": "ISC",
   "type": "module",
   "scripts": {
-    "build": "pnpm -r --filter ./tau --filter './fleet/packages/*' --filter './fleet/services/*' --filter './dsh-tau/packages/*' build",
-    "test": "pnpm -r --filter ./tau --filter './fleet/packages/*' --filter './fleet/services/*' --filter './dsh-tau/packages/*' test",
-    "lint": "for repo in tau fleet dsh-tau; do (cd $repo && node_modules/.bin/eslint .) || exit 1; done",
-    "fix": "for repo in tau fleet dsh-tau; do (cd $repo && node_modules/.bin/eslint --fix .) || exit 1; done"
+    "build": "pnpm -r --filter ./tau --filter './fleet/packages/*' --filter ./notes --filter './dsh-tau/packages/*' build",
+    "test": "pnpm -r --filter ./tau --filter './fleet/packages/*' --filter ./notes --filter './dsh-tau/packages/*' test",
+    "lint": "for repo in tau fleet notes dsh-tau; do (cd $repo && node_modules/.bin/eslint .) || exit 1; done",
+    "fix": "for repo in tau fleet notes dsh-tau; do (cd $repo && node_modules/.bin/eslint --fix .) || exit 1; done",
+    "try:service": "node scripts/try-service-out-of-tree.mjs"
   },
   "devEngines": {
     "packageManager": {
