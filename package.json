@@ -11,6 +11,9 @@
     "fix": "for repo in tau fleet notes dsh-tau; do (cd $repo && node_modules/.bin/eslint --fix .) || exit 1; done",
     "try:service": "node scripts/try-service-out-of-tree.mjs"
   },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
