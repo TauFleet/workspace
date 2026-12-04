@@ -27,8 +27,8 @@ const PACKAGES = [
   'fleet-protocol',
   'fleet-service-client',
   'fleet-box',
-  'fleet-sdk',
   'fleet',
+  'fleet-gateway',
 ];
 
 const run = (command, args, cwd) => {

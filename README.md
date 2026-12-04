@@ -7,7 +7,7 @@ others as they are checked out, before any is published:
 | Submodule | Repository |
 |---|---|
 | `tau` | [TauFleet/tau](https://github.com/TauFleet/tau): the TAU format, its spec, the client and backend SDKs, and the `tau` command |
-| `fleet` | [TauFleet/fleet](https://github.com/TauFleet/fleet): the gateway, fleet-sdk, and the box runtime |
+| `fleet` | [TauFleet/fleet](https://github.com/TauFleet/fleet): the gateway, the fleet SDK, and the box runtime |
 | `notes` | [TauFleet/notes](https://github.com/TauFleet/notes): fleet-notes, the example service, in a repository of its own |
 | `dsh-tau` | [TauFleet/dsh-tau](https://github.com/TauFleet/dsh-tau): tau and fleet in dsh, and fleet-trace |
 
@@ -46,11 +46,11 @@ dsh-tau's docs/install.md says, or the one dsh-tau pins, run as
    Optionally after it, `./dsh-tau/packages/dsh-tau-basic`. dsh then loads
    the checkout's latest build each time it starts.
 
-4. Link the `tau`, `fleet` and `fleet-notes` commands, which follow the
+4. Link the `tau`, `fleet-gateway`, `fleet` and `fleet-notes` commands, which follow the
    checkout's builds, and have `tau` run on dsh-tau's backend by default:
 
    ```
-   pnpm add --global "link:$PWD/tau" "link:$PWD/fleet/packages/fleet" "link:$PWD/notes"
+   pnpm add --global "link:$PWD/tau" "link:$PWD/fleet/packages/fleet-gateway" "link:$PWD/fleet/packages/fleet" "link:$PWD/notes"
    mkdir -p ~/.config/tau && printf 'adaptor: fleet\n' > ~/.config/tau/config.yaml
    ```
 
@@ -58,7 +58,7 @@ dsh-tau's docs/install.md says, or the one dsh-tau pins, run as
    its own:
 
    ```
-   fleet serve
+   fleet-gateway
    fleet-notes
    dsh web
    ```

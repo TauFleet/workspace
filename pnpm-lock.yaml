@@ -211,12 +211,12 @@ importers:
       '@connectrpc/connect':
         specifier: 2.3.0
         version: 2.3.0(@bufbuild/protobuf@2.17.0)
+      '@sleepymug/fleet':
+        specifier: 0.0.1
+        version: link:../../../fleet/packages/fleet
       '@sleepymug/fleet-protocol':
         specifier: 0.0.1
         version: link:../../../fleet/packages/fleet-protocol
-      '@sleepymug/fleet-sdk':
-        specifier: 0.0.1
-        version: link:../../../fleet/packages/fleet-sdk
       '@sleepymug/tau':
         specifier: 0.1.0
         version: link:../../../tau
@@ -320,9 +320,9 @@ importers:
       '@deepseek-ai/schemastery':
         specifier: 3.18.5
         version: 3.18.5
-      '@sleepymug/fleet':
+      '@sleepymug/fleet-gateway':
         specifier: 0.0.1
-        version: link:../../../fleet/packages/fleet
+        version: link:../../../fleet/packages/fleet-gateway
       '@types/react':
         specifier: 18.3.31
         version: 18.3.31
@@ -349,15 +349,15 @@ importers:
       '@sleepymug/fleet':
         specifier: 0.0.1
         version: link:../../../fleet/packages/fleet
+      '@sleepymug/fleet-gateway':
+        specifier: 0.0.1
+        version: link:../../../fleet/packages/fleet-gateway
       '@sleepymug/fleet-notes':
         specifier: 0.0.1
         version: link:../../../notes
       '@sleepymug/fleet-protocol':
         specifier: 0.0.1
         version: link:../../../fleet/packages/fleet-protocol
-      '@sleepymug/fleet-sdk':
-        specifier: 0.0.1
-        version: link:../../../fleet/packages/fleet-sdk
       '@sleepymug/fleet-service-client':
         specifier: 0.0.1
         version: link:../../../fleet/packages/fleet-service-client
@@ -376,6 +376,9 @@ importers:
       '@sleepymug/fleet':
         specifier: workspace:*
         version: link:packages/fleet
+      '@sleepymug/fleet-gateway':
+        specifier: workspace:*
+        version: link:packages/fleet-gateway
       '@types/node':
         specifier: 26.6.2
         version: 26.6.2
@@ -403,18 +406,59 @@ importers:
 
   fleet/packages/fleet:
     dependencies:
+      '@sleepymug/fleet-protocol':
+        specifier: workspace:*
+        version: link:../fleet-protocol
+    devDependencies:
+      '@bufbuild/buf':
+        specifier: 1.75.0
+        version: 1.75.0
+      '@bufbuild/protobuf':
+        specifier: 2.17.0
+        version: 2.17.0
+      '@connectrpc/connect':
+        specifier: 2.3.0
+        version: 2.3.0(@bufbuild/protobuf@2.17.0)
+      '@connectrpc/connect-node':
+        specifier: 2.3.0
+        version: 2.3.0(@bufbuild/protobuf@2.17.0)(@connectrpc/connect@2.3.0(@bufbuild/protobuf@2.17.0))
+      '@types/node':
+        specifier: 22.18.13
+        version: 22.18.13
+
+  fleet/packages/fleet-box:
+    dependencies:
+      '@bufbuild/protobuf':
+        specifier: 2.17.0
+        version: 2.17.0
+      '@connectrpc/connect':
+        specifier: 2.3.0
+        version: 2.3.0(@bufbuild/protobuf@2.17.0)
+      '@connectrpc/connect-node':
+        specifier: 2.3.0
+        version: 2.3.0(@bufbuild/protobuf@2.17.0)(@connectrpc/connect@2.3.0(@bufbuild/protobuf@2.17.0))
+      '@sleepymug/fleet-protocol':
+        specifier: workspace:*
+        version: link:../fleet-protocol
+    devDependencies:
+      '@types/node':
+        specifier: 22.18.13
+        version: 22.18.13
+
+  fleet/packages/fleet-gateway:
+    dependencies:
       '@bufbuild/protoplugin':
         specifier: 2.17.0
         version: 2.17.0(supports-color@7.2.0)
+      '@sleepymug/fleet':
+        specifier: workspace:*
+        version: link:../fleet
       '@sleepymug/fleet-box':
         specifier: workspace:*
         version: link:../fleet-box
       '@sleepymug/fleet-protocol':
         specifier: workspace:*
         version: link:../fleet-protocol
-      '@sleepymug/fleet-sdk':
-        specifier: workspace:*
-        version: link:../fleet-sdk
       '@sleepymug/fleet-service-client':
         specifier: workspace:*
         version: link:../fleet-service-client
@@ -441,49 +485,8 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
-  fleet/packages/fleet-box:
-    dependencies:
-      '@bufbuild/protobuf':
-        specifier: 2.17.0
-        version: 2.17.0
-      '@connectrpc/connect':
-        specifier: 2.3.0
-        version: 2.3.0(@bufbuild/protobuf@2.17.0)
-      '@connectrpc/connect-node':
-        specifier: 2.3.0
-        version: 2.3.0(@bufbuild/protobuf@2.17.0)(@connectrpc/connect@2.3.0(@bufbuild/protobuf@2.17.0))
-      '@sleepymug/fleet-protocol':
-        specifier: workspace:*
-        version: link:../fleet-protocol
-    devDependencies:
-      '@types/node':
-        specifier: 22.18.13
-        version: 22.18.13
-
   fleet/packages/fleet-protocol:
     devDependencies:
-      '@bufbuild/protobuf':
-        specifier: 2.17.0
-        version: 2.17.0
-      '@connectrpc/connect':
-        specifier: 2.3.0
-        version: 2.3.0(@bufbuild/protobuf@2.17.0)
-      '@connectrpc/connect-node':
-        specifier: 2.3.0
-        version: 2.3.0(@bufbuild/protobuf@2.17.0)(@connectrpc/connect@2.3.0(@bufbuild/protobuf@2.17.0))
-      '@types/node':
-        specifier: 22.18.13
-        version: 22.18.13
-
-  fleet/packages/fleet-sdk:
-    dependencies:
-      '@sleepymug/fleet-protocol':
-        specifier: workspace:*
-        version: link:../fleet-protocol
-    devDependencies:
-      '@bufbuild/buf':
-        specifier: 1.75.0
-        version: 1.75.0
       '@bufbuild/protobuf':
         specifier: 2.17.0
         version: 2.17.0
@@ -530,9 +533,9 @@ importers:
       '@connectrpc/connect-node':
         specifier: ^2.3.0
         version: 2.3.0(@bufbuild/protobuf@2.17.0)(@connectrpc/connect@2.3.0(@bufbuild/protobuf@2.17.0))
-      '@sleepymug/fleet-sdk':
+      '@sleepymug/fleet':
         specifier: ^0.0.1
-        version: link:../fleet/packages/fleet-sdk
+        version: link:../fleet/packages/fleet
     devDependencies:
       '@bufbuild/buf':
         specifier: 1.75.0
@@ -540,9 +543,9 @@ importers:
       '@bufbuild/protoc-gen-es':
         specifier: 2.17.0
         version: 2.17.0(@bufbuild/protobuf@2.17.0)(supports-color@7.2.0)
-      '@sleepymug/fleet':
+      '@sleepymug/fleet-gateway':
         specifier: ^0.0.1
-        version: link:../fleet/packages/fleet
+        version: link:../fleet/packages/fleet-gateway
       '@types/node':
         specifier: 22.18.13
         version: 22.18.13
