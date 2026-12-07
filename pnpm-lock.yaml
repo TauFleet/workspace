@@ -465,6 +465,9 @@ importers:
       node-pty:
         specifier: 1.2.0-beta.15
         version: 1.2.0-beta.15
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
     devDependencies:
       '@bufbuild/buf':
         specifier: 1.75.0
@@ -486,6 +489,10 @@ importers:
         version: 6.0.3
 
   fleet/packages/fleet-protocol:
+    dependencies:
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
     devDependencies:
       '@bufbuild/protobuf':
         specifier: 2.17.0
