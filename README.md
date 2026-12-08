@@ -43,7 +43,7 @@ dsh-tau's docs/install.md says, or the one dsh-tau pins, run as
    dsh plugin --profile web add ./dsh-tau/packages/dsh-tau
    ```
 
-   Optionally after it, `./dsh-tau/packages/dsh-tau-basic`. dsh then loads
+   Optionally after it, `./dsh-tau/packages/dsh-basic`. dsh then loads
    the checkout's latest build each time it starts.
 
 4. Link the `tau`, `fleet-gateway`, `fleet` and `fleet-notes` commands, which follow the

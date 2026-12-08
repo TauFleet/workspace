@@ -203,6 +203,8 @@ importers:
         specifier: 8.73.0
         version: 8.73.0(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
 
+  dsh-tau/packages/dsh-basic: {}
+
   dsh-tau/packages/dsh-tau:
     dependencies:
       '@bufbuild/protobuf':
@@ -335,8 +337,6 @@ importers:
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
-
-  dsh-tau/packages/dsh-tau-basic: {}
 
   dsh-tau/packages/fleet-trace:
     dependencies:
