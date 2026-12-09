@@ -15,6 +15,13 @@ Each repository builds, tests and installs on its own too; this workspace
 is only how they are developed together. What installs from npm is each
 repository's own: dsh-tau's docs/install.md installs the whole stack.
 
+## Shared-box integration review
+
+The [review anchor](<docs/shared-box-integration.md>) defines this branch's
+minimal scope, pinned combination, reproducible checks and known limitations.
+Use this joint workspace for the current unpublished dev-package combination;
+the anchor distinguishes published-branch results from private experiments.
+
 ## Setting it up
 
 On linux, with Docker and pnpm on the PATH, and dsh installed globally as
