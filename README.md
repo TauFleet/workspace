@@ -10,7 +10,7 @@ others as they are checked out, before any is published:
 | `tau` | [TauFleet/tau](https://github.com/TauFleet/tau): on arun, the client SDK and the `tau` command, calling agents by name or as TAUs; the TAU format, its spec, and the runner's helpers |
 | `fleet` | [TauFleet/fleet](https://github.com/TauFleet/fleet): the gateway, which calls agents through its service `tau`, the fleet SDK, and the box runtime |
 | `notes` | [TauFleet/notes](https://github.com/TauFleet/notes): fleet-notes, the example service, in a repository of its own |
-| `dsh-tau` | [TauFleet/dsh-tau](https://github.com/TauFleet/dsh-tau): tau and fleet in dsh, and fleet-trace |
+| `dsh-tau` | [TauFleet/dsh-tau](https://github.com/TauFleet/dsh-tau): tau and fleet in dsh, its tau backend the gateway's TAU runner, and fleet-trace |
 
 Each repository builds, tests and installs on its own too; this workspace
 is only how they are developed together. What installs from npm is each
