@@ -10,3 +10,6 @@
 [submodule "notes"]
 	path = notes
 	url = git@github.com:TauFleet/notes.git
+[submodule "arun"]
+	path = arun
+	url = git@github.com:TauFleet/arun.git

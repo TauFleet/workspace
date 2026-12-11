@@ -6,6 +6,7 @@ others as they are checked out, before any is published:
 
 | Submodule | Repository |
 |---|---|
+| `arun` | [TauFleet/arun](https://github.com/TauFleet/arun): arun's API, calling agents with files and JSON: its spec, the client SDK, the backend's helpers, and the `arun` command |
 | `tau` | [TauFleet/tau](https://github.com/TauFleet/tau): the TAU format, its spec, the client and backend SDKs, and the `tau` command |
 | `fleet` | [TauFleet/fleet](https://github.com/TauFleet/fleet): the gateway, the fleet SDK, and the box runtime |
 | `notes` | [TauFleet/notes](https://github.com/TauFleet/notes): fleet-notes, the example service, in a repository of its own |

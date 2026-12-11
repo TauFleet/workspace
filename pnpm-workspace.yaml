@@ -3,6 +3,7 @@
 # Install here alone: an install inside a repository installs it on its own,
 # from its own lockfile, until the next install here.
 packages:
+  - arun
   - tau
   - fleet
   - fleet/packages/*
