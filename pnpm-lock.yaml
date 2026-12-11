@@ -184,9 +184,6 @@ importers:
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
-      yaml:
-        specifier: ^2.9.1
-        version: 2.9.1
     devDependencies:
       '@bufbuild/buf':
         specifier: 1.75.0
@@ -218,10 +215,6 @@ importers:
       typescript-eslint:
         specifier: 8.73.0
         version: 8.73.0(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
-    optionalDependencies:
-      '@sleepymug/fleet-service-client':
-        specifier: ^0.0.1
-        version: link:../fleet/packages/fleet-service-client
 
   dsh-tau:
     devDependencies:
@@ -644,6 +637,9 @@ importers:
       '@connectrpc/connect-node':
         specifier: 2.3.0
         version: 2.3.0(@bufbuild/protobuf@2.17.0)(@connectrpc/connect@2.3.0(@bufbuild/protobuf@2.17.0))
+      '@sleepymug/arun':
+        specifier: 0.1.0
+        version: link:../arun
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
