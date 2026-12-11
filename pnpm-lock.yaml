@@ -499,6 +499,9 @@ importers:
       '@bufbuild/protoplugin':
         specifier: 2.17.0
         version: 2.17.0(supports-color@7.2.0)
+      '@sleepymug/arun':
+        specifier: 0.1.0
+        version: link:../../../arun
       '@sleepymug/fleet':
         specifier: workspace:*
         version: link:../fleet
@@ -511,6 +514,9 @@ importers:
       '@sleepymug/fleet-service-client':
         specifier: workspace:*
         version: link:../fleet-service-client
+      '@sleepymug/tau':
+        specifier: 0.1.0
+        version: link:../../../tau
       node-pty:
         specifier: 1.2.0-beta.15
         version: 1.2.0-beta.15
