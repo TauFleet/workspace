@@ -13,3 +13,6 @@
 [submodule "arun"]
 	path = arun
 	url = git@github.com:TauFleet/arun.git
+[submodule "dsh-arun"]
+	path = dsh-arun
+	url = git@github.com:TauFleet/dsh-arun.git

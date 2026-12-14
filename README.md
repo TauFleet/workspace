@@ -8,9 +8,10 @@ others as they are checked out, before any is published:
 |---|---|
 | `arun` | [TauFleet/arun](https://github.com/TauFleet/arun): arun's API, calling agents with files and JSON: its spec, the adaptor, the rpc and loopback adaptors, and the backend's helpers |
 | `tau` | [TauFleet/tau](https://github.com/TauFleet/tau): on arun, the client SDK and the `tau` command, calling agents by name or as TAUs; the TAU format, its spec, and the runner's helpers |
-| `fleet` | [TauFleet/fleet](https://github.com/TauFleet/fleet): the gateway, which calls agents through its service `tau`, the fleet SDK, and the box runtime |
+| `fleet` | [TauFleet/fleet](https://github.com/TauFleet/fleet): the gateway, which calls agents through its own service `arun`, on arun's router, and models through pi-ai, keeping its users' credentials; the fleet SDK, and the box runtime |
 | `notes` | [TauFleet/notes](https://github.com/TauFleet/notes): fleet-notes, the example service, in a repository of its own |
-| `dsh-tau` | [TauFleet/dsh-tau](https://github.com/TauFleet/dsh-tau): tau and fleet in dsh, its tau backend the gateway's TAU runner, and fleet-trace |
+| `dsh-arun` | [TauFleet/dsh-arun](https://github.com/TauFleet/dsh-arun): agents run as dsh sessions in the gateway's boxes, served as arun backends, which a harness is built on |
+| `dsh-tau` | [TauFleet/dsh-tau](https://github.com/TauFleet/dsh-tau): the TAU runner, a harness on dsh-arun, served as the service `tau`; dsh-basic; and fleet-trace |
 
 Each repository builds, tests and installs on its own too; this workspace
 is only how they are developed together. What installs from npm is each
@@ -38,17 +39,18 @@ dsh-tau's docs/install.md says, or the one dsh-tau pins, run as
    docker pull node:26.9.0-trixie
    ```
 
-3. Link the checkout's dsh-tau into a profile:
+3. Link the checkout's dsh-arun and dsh-tau into a profile, in this order:
 
    ```
-   dsh plugin --profile web add ./dsh-tau/packages/dsh-tau
+   dsh plugin --profile web add ./dsh-arun ./dsh-tau/packages/dsh-tau
    ```
 
    Optionally after it, `./dsh-tau/packages/dsh-basic`. dsh then loads
    the checkout's latest build each time it starts.
 
 4. Link the `tau`, `fleet-gateway`, `fleet` and `fleet-notes` commands, which follow the
-   checkout's builds, and have `tau` run on dsh-tau's backend by default:
+   checkout's builds, and have `tau` call agents through the gateway by
+   default:
 
    ```
    pnpm add --global "link:$PWD/tau" "link:$PWD/fleet/packages/fleet-gateway" "link:$PWD/fleet/packages/fleet" "link:$PWD/notes"
@@ -62,6 +64,14 @@ dsh-tau's docs/install.md says, or the one dsh-tau pins, run as
    fleet-gateway
    fleet-notes
    dsh web
+   ```
+
+6. Sign in to a model provider on the gateway, whose models runs' sessions
+   use through dsh-arun's route `fleet` (fleet's
+   docs/fleet-gateway/models.md):
+
+   ```
+   fleet models login <provider>
    ```
 
 ## Working here

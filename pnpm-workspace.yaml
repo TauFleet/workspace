@@ -8,6 +8,7 @@ packages:
   - fleet
   - fleet/packages/*
   - notes
+  - dsh-arun
   - dsh-tau
   - dsh-tau/packages/*
 # A dependency on a member's version, such as dsh-tau's on tau 0.1.0,
@@ -21,7 +22,7 @@ allowBuilds:
   '@google/genai': true
   koffi: true
   protobufjs: true
-  # dsh-tau's client bundle; its binary is its platform package, which needs no script.
+  # dsh-arun's and dsh-tau's client bundles; its binary is its platform package, which needs no script.
   esbuild: false
   # The gateway runs a local box's terminals with it, as dsh does.
   node-pty: true
