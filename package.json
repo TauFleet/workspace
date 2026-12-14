@@ -9,7 +9,8 @@
     "test": "pnpm -r --filter ./arun --filter ./tau --filter './fleet/packages/*' --filter ./notes --filter ./dsh-arun --filter './dsh-tau/packages/*' test",
     "lint": "for repo in arun tau fleet notes dsh-arun dsh-tau; do (cd $repo && node_modules/.bin/eslint .) || exit 1; done",
     "fix": "for repo in arun tau fleet notes dsh-arun dsh-tau; do (cd $repo && node_modules/.bin/eslint --fix .) || exit 1; done",
-    "try:service": "node scripts/try-service-out-of-tree.mjs"
+    "try:service": "node scripts/try-service-out-of-tree.mjs",
+    "link:global": "node scripts/link-global.mjs"
   },
   "devDependencies": {
     "typescript": "6.0.3"

@@ -48,13 +48,18 @@ dsh-tau's docs/install.md says, or the one dsh-tau pins, run as
    Optionally after it, `./dsh-tau/packages/dsh-basic`. dsh then loads
    the checkout's latest build each time it starts.
 
-4. Link the `tau`, `fleet-gateway`, `fleet` and `fleet-notes` commands, which follow the
-   checkout's builds, and have `tau` call agents through the gateway by
-   default:
+4. Install the commands from the checkout, each linked, so that it follows
+   the checkout's builds: `pnpm link:global <name> …` installs the
+   workspace, builds each and what it builds on, and links it globally, of
+   `fleet-gateway`, `fleet`, `tau` and `fleet-notes`
+   (scripts/link-global.mjs). Then make this machine's user the gateway's
+   first admin, with a client config reaching it as that admin, and have
+   `tau` call agents through the gateway by default:
 
    ```
-   pnpm add --global "link:$PWD/tau" "link:$PWD/fleet/packages/fleet-gateway" "link:$PWD/fleet/packages/fleet" "link:$PWD/notes"
-   mkdir -p ~/.config/tau && printf 'adaptor: fleet\n' > ~/.config/tau/config.yaml
+   pnpm link:global fleet-gateway fleet tau fleet-notes
+   fleet-gateway init
+   tau config adaptor fleet
    ```
 
 5. Run the gateway, the notes service, and dsh, each in a terminal of
