@@ -243,6 +243,9 @@ importers:
       '@deepseek-ai/cordis':
         specifier: 4.1.0
         version: 4.1.0(@deepseek-ai/cordis-plugin-include@1.1.0)(@deepseek-ai/cordis-plugin-loader@1.1.0)
+      '@deepseek-ai/cordis-plugin-loader':
+        specifier: 1.1.0
+        version: 1.1.0(@deepseek-ai/cordis@4.1.0)(node-addon-require-builtin@0.1.10)
       '@deepseek-ai/dsh-agent':
         specifier: 0.2.2-rc.5
         version: 0.2.2-rc.5(0ed64d44925d0c713f38f0da8dc986ac)
@@ -414,7 +417,7 @@ importers:
         specifier: 0.1.0
         version: link:../../../arun
       '@sleepymug/dsh-arun':
-        specifier: 0.0.2
+        specifier: 0.0.3
         version: link:../../../dsh-arun
       '@sleepymug/fleet-protocol':
         specifier: 0.0.1
@@ -487,7 +490,7 @@ importers:
         specifier: 0.2.2-rc.5
         version: 0.2.2-rc.5(66aeae66f75c1e8d3c60507d16e7f97f)
       '@sleepymug/dsh-arun':
-        specifier: 0.0.2
+        specifier: 0.0.3
         version: link:../../../dsh-arun
       '@sleepymug/dsh-tau':
         specifier: workspace:*
