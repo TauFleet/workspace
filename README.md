@@ -26,7 +26,7 @@ dsh-tau's docs/install.md says, or the one dsh-tau pins, run as
 1. Clone with the submodules, or fetch them in a clone made without:
 
    ```
-   git clone --recursive git@github.com:TauFleet/workspace.git
+   git clone --recursive https://github.com/TauFleet/workspace.git
    git submodule update --init
    ```
 
