@@ -94,3 +94,24 @@ dsh-tau's docs/install.md says, or the one dsh-tau pins, run as
   commit here with the submodules at it, so each commit here names the
   commits that build together. `git submodule update --remote` moves each
   to its repository's `main`.
+
+## Applications
+
+An application built on the framework, such as a harness on dsh-arun, is a
+repository of its own, not of this workspace, but may be developed with it,
+building on the checkouts here before they are published: cloned into
+`apps/`, which, like the list of what to clone, `apps.local`, is this
+machine's own, not the workspace's.
+
+```
+echo <an application's repository URL> >> apps.local
+pnpm apps:clone              # each into apps/<name>, with its submodules
+pnpm install                 # here, as for the framework's own repositories
+```
+
+Each package of an application under `apps/` is one of this pnpm workspace's
+(`apps/*`), so a dependency of its on a framework package's version, such as
+`@sleepymug/dsh-arun`'s, links the checkout here, as the framework's own
+repositories link each other. `pnpm build`, `pnpm test` and `pnpm lint` here
+are the framework's alone; an application's own run inside it, on what is
+installed here.

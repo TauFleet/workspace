@@ -11,6 +11,10 @@ packages:
   - dsh-arun
   - dsh-tau
   - dsh-tau/packages/*
+  # Applications developed with the framework, each a repository of its own,
+  # if any is cloned here (scripts/apps-clone.mjs), which then builds on the
+  # checkouts above as the framework's own repositories do.
+  - apps/*
 # A dependency on a member's version, such as dsh-tau's on tau 0.1.0,
 # links the member, so the members' manifests stay as they are.
 linkWorkspacePackages: true
@@ -29,3 +33,8 @@ allowBuilds:
 # dsh is a release candidate, newer than the release age pnpm waits for.
 minimumReleaseAgeExclude:
   - '@deepseek-ai/*'
+  - '@sleepymug/arun@0.1.0'
+  - '@sleepymug/dsh-arun@0.0.2'
+  - '@sleepymug/fleet-protocol@0.0.1'
+  - '@sleepymug/fleet-service-client@0.0.1'
+  - '@sleepymug/fleet@0.0.1'

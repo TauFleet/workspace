@@ -7,3 +7,6 @@
 - The repositories are separate: nothing in one names where another is
   checked out; they reach each other by package name and version, and
   their docs by URL. This workspace alone resolves them for development.
+- apps/ holds applications developed with the framework, each a repository
+  of its own, untracked here (README.md's Applications): commit in it and
+  push it, with nothing to commit here.

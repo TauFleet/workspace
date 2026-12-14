@@ -1,3 +1,9 @@
 node_modules/
 *.tgz
 *~
+
+# Applications developed with the framework, each a repository of its own,
+# cloned here by `pnpm apps:clone` from the list in apps.local, this
+# machine's own (scripts/apps-clone.mjs).
+/apps/
+/apps.local
