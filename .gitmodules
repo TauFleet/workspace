@@ -1,18 +1,18 @@
 [submodule "tau"]
 	path = tau
-	url = git@github.com:TauFleet/tau.git
+	url = https://github.com/TauFleet/tau.git
 [submodule "fleet"]
 	path = fleet
-	url = git@github.com:TauFleet/fleet.git
+	url = https://github.com/TauFleet/fleet.git
 [submodule "dsh-tau"]
 	path = dsh-tau
-	url = git@github.com:TauFleet/dsh-tau.git
+	url = https://github.com/TauFleet/dsh-tau.git
 [submodule "notes"]
 	path = notes
-	url = git@github.com:TauFleet/notes.git
+	url = https://github.com/TauFleet/notes.git
 [submodule "arun"]
 	path = arun
-	url = git@github.com:TauFleet/arun.git
+	url = https://github.com/TauFleet/arun.git
 [submodule "dsh-arun"]
 	path = dsh-arun
-	url = git@github.com:TauFleet/dsh-arun.git
+	url = https://github.com/TauFleet/dsh-arun.git
