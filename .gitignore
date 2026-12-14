@@ -7,3 +7,8 @@ node_modules/
 # machine's own (scripts/apps-clone.mjs).
 /apps/
 /apps.local
+
+# No lockfile: each repository's package pins its dependencies exactly, and
+# what is installed here depends on the applications cloned into apps/, which
+# are this machine's own.
+/pnpm-lock.yaml
