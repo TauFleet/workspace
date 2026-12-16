@@ -15,12 +15,12 @@ others as they are checked out, before any is published:
 
 Each repository builds, tests and installs on its own too; this workspace
 is only how they are developed together. What installs from npm is each
-repository's own: dsh-tau's docs/install.md installs the whole stack.
+repository's own: dsh-tau's docs/deploy.md deploys the whole stack.
 
 ## Setting it up
 
 On linux, with Docker and pnpm on the PATH, and dsh installed globally as
-dsh-tau's docs/install.md says, or the one dsh-tau pins, run as
+dsh-tau's docs/deploy.md says, or the one dsh-tau pins, run as
 `pnpm -C dsh-tau exec dsh` in place of `dsh`:
 
 1. Clone with the submodules, or fetch them in a clone made without:
