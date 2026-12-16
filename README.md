@@ -88,6 +88,15 @@ dsh-tau's docs/deploy.md says, or the one dsh-tau pins, run as
 - `pnpm try:service` builds and tests a copy of the notes repository on
   its own, from fleet's packages as packed, as a service's author would
   install them once published (scripts/try-service-out-of-tree.mjs).
+- `pnpm release:check` checks what the repositories would publish, before
+  any of it is: each package not private, built and packed as `npm publish`
+  packs it, compared with the same version on npm, a package changed under a
+  version npm has failing, as it needs a version of its own, one whose docs
+  alone changed said; then each installed as a person installs it, in a
+  project of its own outside the workspace, the new versions from their
+  tarballs and every other from npm, its modules imported and its commands
+  run with `--help`, a missing module or export failing; and the new ones
+  in the order to publish them (scripts/release-check.mjs).
 - An install inside a repository installs it on its own, from its own
   lockfile, until the next install here.
 - A change is a commit in a submodule, pushed to its repository, then a

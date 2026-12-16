@@ -11,7 +11,8 @@
     "fix": "for repo in arun tau fleet notes dsh-arun dsh-tau; do (cd $repo && node_modules/.bin/eslint --fix .) || exit 1; done",
     "try:service": "node scripts/try-service-out-of-tree.mjs",
     "link:global": "node scripts/link-global.mjs",
-    "apps:clone": "node scripts/apps-clone.mjs"
+    "apps:clone": "node scripts/apps-clone.mjs",
+    "release:check": "node scripts/release-check.mjs"
   },
   "devDependencies": {
     "typescript": "6.0.3"
