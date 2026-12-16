@@ -108,20 +108,35 @@ dsh-tau's docs/deploy.md says, or the one dsh-tau pins, run as
 ## Applications
 
 An application built on the framework, such as a harness on dsh-arun, is a
-repository of its own, not of this workspace, but may be developed with it,
-building on the checkouts here before they are published: cloned into
-`apps/`, which, like the list of what to clone, `apps.local`, is this
-machine's own, not the workspace's.
+repository of its own, developed on its own on what npm has, as its README
+says. It is developed here only beside a change to a framework package it
+builds on, before that is published: cloned into `apps/`, which, like the
+list of what to clone, `apps.local`, is this machine's own, not the
+workspace's, so that no application's name or access is the workspace's
+concern.
 
 ```
 echo <an application's repository URL> >> apps.local
 pnpm apps:clone              # each into apps/<name>, with its submodules
 pnpm install                 # here, as for the framework's own repositories
+pnpm build                   # the framework's checkouts it builds on
+cd apps/<name>
+pnpm test                    # and its own scripts, as its README says, on what is installed here
 ```
 
-Each package of an application under `apps/` is one of this pnpm workspace's
-(`apps/*`), so a dependency of its on a framework package's version, such as
-`@sleepymug/dsh-arun`'s, links the checkout here, as the framework's own
-repositories link each other. `pnpm build`, `pnpm test` and `pnpm lint` here
-are the framework's alone; an application's own run inside it, on what is
-installed here.
+- **Its dependencies are the checkouts here.** Each package under `apps/` is
+  one of this pnpm workspace's (`apps/*`), and pnpm-workspace.yaml overrides
+  each of the framework's published packages with its checkout, at whatever
+  version, wherever it is depended on: the application's package.json keeps
+  pinning published versions, as it does on its own, and changes for none
+  of this.
+- **Its scripts run inside it**, on what is installed here, its
+  `verifyDepsBeforeRun: false` keeping them from installing it on its own;
+  `pnpm build`, `pnpm test` and `pnpm lint` here are the framework's alone.
+- **A change is a commit in each repository**, the framework's pushed and
+  pinned here as any is, the application's pushed to its own repository,
+  with nothing to commit here.
+- **To release it,** the framework's packages it needs go first: `pnpm
+  release:check`, then each published, in the order it says. The
+  application then pins their new versions, as it would on its own, and an
+  image of it, or a checkout of its own, installs them from npm.
