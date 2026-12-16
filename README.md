@@ -96,7 +96,8 @@ dsh-tau's docs/deploy.md says, or the one dsh-tau pins, run as
   project of its own outside the workspace, the new versions from their
   tarballs and every other from npm, its modules imported and its commands
   run with `--help`, a missing module or export failing; and the new ones
-  in the order to publish them (scripts/release-check.mjs).
+  in the order to publish them (scripts/release-check.mjs); `--leave
+  <name>` leaves a package out of a release, npm's version of it standing.
 - An install inside a repository installs it on its own, from its own
   lockfile, until the next install here.
 - A change is a commit in a submodule, pushed to its repository, then a

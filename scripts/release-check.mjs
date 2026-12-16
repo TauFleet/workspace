@@ -13,7 +13,9 @@
 // imported and its commands run with --help: a module or an export one needs
 // that what it depends on does not have fails, as a link error. Last, the new
 // ones, in the order to publish them: each after what it depends on.
-// `--no-build` packs what is built already.
+// `--no-build` packs what is built already; `--leave <name>`, once for each,
+// leaves a package out of the release: npm's version of it stands, and it is
+// not checked.
 import {spawnSync} from 'node:child_process';
 import {
   existsSync,
@@ -29,6 +31,11 @@ import {join, relative} from 'node:path';
 
 const root = join(import.meta.dirname, '..');
 const build = !process.argv.includes('--no-build');
+const leftOut = new Set(
+  process.argv.flatMap((arg, index, args) =>
+    arg === '--leave' && args[index + 1] !== undefined ? [args[index + 1]] : [],
+  ),
+);
 
 /** What a link error says: a module, or an export, not there. */
 const LINK_ERROR =
@@ -87,7 +94,8 @@ function publishable() {
       dir,
       manifest: JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')),
     }))
-    .filter(({manifest}) => manifest.private !== true && manifest.name);
+    .filter(({manifest}) => manifest.private !== true && manifest.name)
+    .filter(({manifest}) => !leftOut.has(manifest.name));
 }
 
 /** The file `pnpm pack` makes of a package. */
@@ -177,6 +185,7 @@ try {
   const names = new Set(packages.map(({manifest}) => manifest.name));
 
   console.log('\n== Versions');
+  for (const name of leftOut) console.log(`   ${name}: left out, as npm has it`);
   for (const {manifest, status, changed} of packages) {
     const id = `${manifest.name}@${manifest.version}`;
     if (status === 'published') console.log(`   ${id}: as published`);
