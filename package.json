@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "pnpm -r --filter ./arun --filter ./tau --filter './fleet/packages/*' --filter ./notes --filter ./dsh-arun --filter './dsh-tau/packages/*' build",
-    "test": "pnpm -r --filter ./arun --filter ./tau --filter './fleet/packages/*' --filter ./notes --filter ./dsh-arun --filter './dsh-tau/packages/*' test",
+    "test": "pnpm -r --workspace-concurrency=1 --filter ./arun --filter ./tau --filter './fleet/packages/*' --filter ./notes --filter ./dsh-arun --filter './dsh-tau/packages/*' test",
     "lint": "for repo in arun tau fleet notes dsh-arun dsh-tau; do (cd $repo && node_modules/.bin/eslint .) || exit 1; done",
     "fix": "for repo in arun tau fleet notes dsh-arun dsh-tau; do (cd $repo && node_modules/.bin/eslint --fix .) || exit 1; done",
     "try:service": "node scripts/try-service-out-of-tree.mjs",
