@@ -228,9 +228,16 @@ try {
   for (const {manifest: packed} of packages) {
     const install = join(work, 'install', packed.name);
     mkdirSync(install, {recursive: true});
+    // With its optional peers, as one who uses what needs them installs them.
+    const optional = Object.fromEntries(
+      Object.entries(packed.peerDependenciesMeta ?? {})
+        .filter(([, {optional}]) => optional === true)
+        .map(([name]) => [name, packed.peerDependencies?.[name]])
+        .filter(([, range]) => range !== undefined),
+    );
     writeFileSync(
       join(install, 'package.json'),
-      `${JSON.stringify({name: 'release-check', private: true, type: 'module', dependencies: {[packed.name]: packed.version}}, null, 2)}\n`,
+      `${JSON.stringify({name: 'release-check', private: true, type: 'module', dependencies: {[packed.name]: packed.version, ...optional}}, null, 2)}\n`,
     );
     // A workspace of its own, outside this one: its settings are its own.
     writeFileSync(join(install, 'pnpm-workspace.yaml'), settings);
