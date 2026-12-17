@@ -7,11 +7,11 @@ others as they are checked out, before any is published:
 | Submodule | Repository |
 |---|---|
 | `arun` | [TauFleet/arun](https://github.com/TauFleet/arun): arun's API, calling agents with files and JSON: its spec, the adaptor, the rpc and loopback adaptors, and the backend's helpers |
-| `tau` | [TauFleet/tau](https://github.com/TauFleet/tau): on arun, the client SDK and the `tau` command, calling agents by name or as TAUs; the TAU format, its spec, and the runner's helpers |
+| `tau` | [TauFleet/tau](https://github.com/TauFleet/tau): on arun, the client SDK and the `tau` command, calling agents by name or as TAFs; TAF, the format, its spec, and the runner's helpers |
 | `fleet` | [TauFleet/fleet](https://github.com/TauFleet/fleet): the gateway, which calls agents through its own service `arun`, on arun's router, and models through pi-ai, keeping its users' credentials; the fleet SDK, and the box runtime |
 | `notes` | [TauFleet/notes](https://github.com/TauFleet/notes): fleet-notes, the example service, in a repository of its own |
 | `dsh-arun` | [TauFleet/dsh-arun](https://github.com/TauFleet/dsh-arun): agents run as dsh sessions in the gateway's boxes, served as arun backends, which a harness is built on |
-| `dsh-tau` | [TauFleet/dsh-tau](https://github.com/TauFleet/dsh-tau): the TAU runner, a harness on dsh-arun, served as the service `tau`; and fleet-trace |
+| `dsh-tau` | [TauFleet/dsh-tau](https://github.com/TauFleet/dsh-tau): dsh-taf, the TAF runner, a harness on dsh-arun, served as the service `taf`; and fleet-trace |
 
 Each repository builds, tests and installs on its own too; this workspace
 is only how they are developed together. What installs from npm is each
@@ -39,10 +39,10 @@ dsh-tau's docs/deploy.md says, or the one dsh-tau pins, run as
    docker pull node:26.9.0-trixie
    ```
 
-3. Link the checkout's dsh-arun and dsh-tau into a profile, in this order:
+3. Link the checkout's dsh-arun and dsh-taf into a profile, in this order:
 
    ```
-   dsh plugin --profile web add ./dsh-arun ./dsh-tau/packages/dsh-tau
+   dsh plugin --profile web add ./dsh-arun ./dsh-tau/packages/dsh-taf
    ```
 
    dsh then loads the checkout's latest build each time it starts.
