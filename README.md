@@ -11,7 +11,7 @@ others as they are checked out, before any is published:
 | `fleet` | [TauFleet/fleet](https://github.com/TauFleet/fleet): the gateway, which calls agents through its own service `arun`, on arun's router, and models through pi-ai, keeping its users' credentials; the fleet SDK, and the box runtime |
 | `notes` | [TauFleet/notes](https://github.com/TauFleet/notes): fleet-notes, the example service, in a repository of its own |
 | `dsh-arun` | [TauFleet/dsh-arun](https://github.com/TauFleet/dsh-arun): agents run as dsh sessions in the gateway's boxes, served as arun backends, which a harness is built on |
-| `dsh-tau` | [TauFleet/dsh-tau](https://github.com/TauFleet/dsh-tau): the TAU runner, a harness on dsh-arun, served as the service `tau`; dsh-basic; and fleet-trace |
+| `dsh-tau` | [TauFleet/dsh-tau](https://github.com/TauFleet/dsh-tau): the TAU runner, a harness on dsh-arun, served as the service `tau`; and fleet-trace |
 
 Each repository builds, tests and installs on its own too; this workspace
 is only how they are developed together. What installs from npm is each
@@ -45,8 +45,7 @@ dsh-tau's docs/deploy.md says, or the one dsh-tau pins, run as
    dsh plugin --profile web add ./dsh-arun ./dsh-tau/packages/dsh-tau
    ```
 
-   Optionally after it, `./dsh-tau/packages/dsh-basic`. dsh then loads
-   the checkout's latest build each time it starts.
+   dsh then loads the checkout's latest build each time it starts.
 
 4. Install the commands from the checkout, each linked, so that it follows
    the checkout's builds: `pnpm link:global <name> …` installs the
