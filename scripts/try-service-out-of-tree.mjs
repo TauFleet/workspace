@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Builds and tests fleet-notes, the example service, out of this workspace,
-// as its author would, from fleet's packages as they would be published:
-// each packed with `pnpm pack`, then installed, in place of npm's, into a
-// copy of the notes repository, its files as git has them, in a temporary
+// as its author would, from fleet's packages and tau, which fleet's gateway
+// builds on, as they would be published: each packed with `pnpm pack`, then
+// installed, in place of npm's, into a copy of the notes repository, its files as git has them, in a temporary
 // folder; there it runs `pnpm gen`, makes src/gen afresh, and `pnpm test`.
 // Run by hand, `pnpm try:service`, with `--keep` to leave the folder.
 import {execFileSync} from 'node:child_process';
@@ -22,13 +22,16 @@ const root = join(import.meta.dirname, '..');
 const keep = process.argv.includes('--keep');
 
 // What a service's server, its test and its generation import, and what
-// those import of fleet's.
+// those import of fleet's and tau's: each package's folder.
 const PACKAGES = [
-  'fleet-protocol',
-  'fleet-service-client',
-  'fleet-box',
-  'fleet',
-  'fleet-gateway',
+  'tau',
+  ...[
+    'fleet-protocol',
+    'fleet-service-client',
+    'fleet-box',
+    'fleet',
+    'fleet-gateway',
+  ].map(name => join('fleet', 'packages', name)),
 ];
 
 const run = (command, args, cwd) => {
@@ -40,12 +43,8 @@ const dir = mkdtempSync(join(tmpdir(), 'fleet-service-'));
 try {
   const packed = join(dir, 'packed');
   mkdirSync(packed);
-  for (const name of PACKAGES) {
-    run(
-      'pnpm',
-      ['pack', '--pack-destination', packed],
-      join(root, 'fleet', 'packages', name),
-    );
+  for (const folder of PACKAGES) {
+    run('pnpm', ['pack', '--pack-destination', packed], join(root, folder));
   }
   const tarballs = new Map(
     readdirSync(packed).map(file => [
@@ -65,7 +64,7 @@ try {
     mkdirSync(dirname(join(project, file)), {recursive: true});
     cpSync(join(notes, file), join(project, file));
   }
-  // fleet's packages as packed here, wherever the project's tree has them.
+  // fleet's packages and tau as packed here, wherever the project's tree has them.
   writeFileSync(
     join(project, 'pnpm-workspace.yaml'),
     [

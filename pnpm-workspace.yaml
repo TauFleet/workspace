@@ -44,6 +44,3 @@ allowBuilds:
 # dsh is a release candidate, newer than the release age pnpm waits for.
 minimumReleaseAgeExclude:
   - '@deepseek-ai/*'
-  - '@sleepymug/fleet-protocol@0.0.1'
-  - '@sleepymug/fleet-service-client@0.0.1'
-  - '@sleepymug/fleet@0.0.1'
