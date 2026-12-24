@@ -29,6 +29,8 @@ overrides:
   '@sleepymug/fleet-notes': 'workspace:*'
   '@sleepymug/dsh-tau': 'workspace:*'
   '@sleepymug/dsh-taf': 'workspace:*'
+  # gts asks for eslint 9, past its end of life; its config runs on eslint 10.
+  'gts>eslint': 10.17.0
 allowBuilds:
   # buf's binary is its platform package, which needs no script.
   '@bufbuild/buf': false
