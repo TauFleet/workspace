@@ -64,19 +64,19 @@ try {
     mkdirSync(dirname(join(project, file)), {recursive: true});
     cpSync(join(notes, file), join(project, file));
   }
-  // fleet's packages and tau as packed here, wherever the project's tree has them.
-  writeFileSync(
-    join(project, 'pnpm-workspace.yaml'),
-    [
-      readFileSync(join(project, 'pnpm-workspace.yaml'), 'utf8').trimEnd(),
-      'overrides:',
-      ...[...tarballs].map(
-        ([name, tarball]) =>
-          `  '${name}': ${JSON.stringify(`file:${tarball}`)}`,
-      ),
-      '',
-    ].join('\n'),
+  // fleet's packages and tau as packed here, wherever the project's tree has
+  // them, beside the overrides the project has of its own.
+  const settings = join(project, 'pnpm-workspace.yaml');
+  const packedHere = [...tarballs].map(
+    ([name, tarball]) => `  '${name}': ${JSON.stringify(`file:${tarball}`)}\n`,
   );
+  const said = readFileSync(settings, 'utf8');
+  const overridden = said.replace(
+    /^overrides:\n/mu,
+    heading => heading + packedHere.join(''),
+  );
+  if (overridden === said) throw new Error(`${settings} has no overrides:`);
+  writeFileSync(settings, overridden);
 
   run('pnpm', ['install'], project);
   run('pnpm', ['gen'], project);
