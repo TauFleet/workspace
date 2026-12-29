@@ -26,6 +26,7 @@ overrides:
   '@sleepymug/fleet-gateway': 'workspace:*'
   '@sleepymug/fleet-protocol': 'workspace:*'
   '@sleepymug/fleet-service-client': 'workspace:*'
+  '@sleepymug/fleet-web': 'workspace:*'
   '@sleepymug/fleet-notes': 'workspace:*'
   '@sleepymug/dsh-tau': 'workspace:*'
   '@sleepymug/dsh-taf': 'workspace:*'

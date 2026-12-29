@@ -30,6 +30,7 @@ const PACKAGES = [
     'fleet-service-client',
     'fleet-box',
     'fleet',
+    'fleet-web',
     'fleet-gateway',
   ].map(name => join('fleet', 'packages', name)),
 ];
